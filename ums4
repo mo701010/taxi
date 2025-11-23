@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taxiums4 - Taxi Dienst</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+    header { background: #000; color: #fff; padding: 20px; text-align: center; }
+    nav { background: #333; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    section { padding: 40px; max-width: 900px; margin: auto; }
+    input { padding: 8px; width: 200px; }
+    button { padding: 10px 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Taxiums4</h1>
+    <p>Betrouwbare en snelle taxi service</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#prijzen">Prijzen</a>
+    <a href="#bereken">Ritprijs Berekenen</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="home">
+    <h2>Welkom bij Taxiums4</h2>
+    <p>Uw rit, onze zorg. 24/7 beschikbaar voor al uw vervoer.</p>
+  </section>
+
+  <section id="prijzen">
+    <h2>Onze Tarieven</h2>
+    <ul>
+      <li>Starttarief: €3,00</li>
+      <li>Prijs per km: €2,10</li>
+      <li>Wachttarief per minuut: €0,45</li>
+    </ul>
+  </section>
+
+  <section id="bereken">
+    <h2>Ritprijs Berekenen</h2>
+    <p>Bereken eenvoudig uw ritprijs met Taxiums4:</p>
+
+    <label>Afstand (km):</label><br>
+    <input type="number" id="afstand" placeholder="Bijv. 12" /><br><br>
+
+    <label>Starttarief (€):</label><br>
+    <input type="number" id="start" value="3" /><br><br>
+
+    <label>Prijs per km (€):</label><br>
+    <input type="number" id="prijs" value="2.10" /><br><br>
+
+    <button onclick="berekenRit()">Bereken ritprijs</button>
+    <h3 id="resultaat"></h3>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Bel ons: <strong>+31 6 12345678</strong></p>
+    <p>Email: info@taxiums4.nl</p>
+  </section>
+
+  <script>
+    function berekenRit() {
+      const afstand = parseFloat(document.getElementById('afstand').value);
+      const start = parseFloat(document.getElementById('start').value);
+      const prijs = parseFloat(document.getElementById('prijs').value);
+
+      if (isNaN(afstand) || afstand <= 0) {
+        document.getElementById('resultaat').innerText = 'Voer een geldige afstand in.';
+        return;
+      }
+
+      const totaal = start + (afstand * prijs);
+      document.getElementById('resultaat').innerText = `Totale ritprijs: € ${totaal.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
